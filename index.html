@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d2b">
+  <meta name="description" content="A simple private-first helper for understanding Japanese paperwork and tracking important tasks.">
+  <title>Kagaz Sathi — Japan Life Buddy</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#142a27;background:#f5f7f2;font-synthesis:none;text-rendering:optimizeLegibility;--green:#176b58;--green-dark:#102d2b;--mint:#e4f2e9;--orange:#f2a65a;--muted:#60716c;--line:#dce5df;--card:#fff;--red:#a53333}
+    *{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{color:var(--green)}button{cursor:pointer}.shell{width:min(1120px,calc(100% - 36px));margin:auto}.topbar{padding:18px 0;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:800;color:var(--green-dark);text-decoration:none}.brand img{width:38px;height:38px}.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;color:var(--green-dark);font-size:.84rem;font-weight:700}.hero{background:var(--green-dark);color:#fff;border-radius:28px;padding:clamp(28px,6vw,64px);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-80px;top:-110px;background:#67b79b22}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#c7e9d8;font-size:.86rem;font-weight:750;letter-spacing:.04em}.dot{width:8px;height:8px;border-radius:50%;background:#83d6ae}.hero h1{max-width:720px;margin:17px 0 12px;font-size:clamp(2rem,5vw,3.8rem);line-height:1.05;letter-spacing:-.04em}.hero p{max-width:660px;color:#d0dfd9;line-height:1.7;margin:0;font-size:1.05rem}.hero-note{margin-top:24px;display:inline-flex;gap:8px;align-items:center;border:1px solid #ffffff30;border-radius:12px;padding:10px 13px;color:#e5f1eb;font-size:.86rem}.main-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;margin:24px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,30px);box-shadow:0 6px 24px #173a2d08}.card h2{margin:0 0 8px;font-size:1.35rem;letter-spacing:-.02em}.sub{color:var(--muted);margin:0 0 22px;line-height:1.55;font-size:.94rem}.step{display:flex;gap:12px;align-items:flex-start;margin:20px 0}.step-num{flex:none;width:29px;height:29px;border-radius:50%;background:var(--mint);color:var(--green);font-weight:800;display:grid;place-items:center}.step-content{flex:1;min-width:0}.step-content label,.field label{display:block;font-weight:750;margin:0 0 8px}.hint{font-size:.84rem;color:var(--muted);line-height:1.5;margin:6px 0 0}.file-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.file-label,.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px}.file-label{background:var(--mint);color:var(--green-dark);cursor:pointer}.btn{background:var(--green);color:white}.btn:hover{background:#115643}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:#fff;color:var(--green);border:1px solid var(--line)}.btn.danger{background:#fff3f1;color:var(--red);border:1px solid #f0d7d2}.textarea, input[type=text],input[type=date],select{width:100%;border:1px solid #cbd8d0;border-radius:10px;padding:11px 12px;background:#fff;color:#152b27}.textarea{resize:vertical;min-height:146px;line-height:1.55}.textarea:focus,input:focus,select:focus,button:focus-visible,a:focus-visible,.file-label:focus-within{outline:3px solid #f2a65a;outline-offset:2px}.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.external-note{font-size:.79rem;color:var(--muted);line-height:1.5;margin:12px 0 0}.field{margin:15px 0}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.task-list{display:grid;gap:11px}.empty{padding:22px;border:1px dashed #cbd8d0;border-radius:12px;color:var(--muted);text-align:center;line-height:1.6}.task{padding:15px;border:1px solid var(--line);border-radius:13px;background:#fff;display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:start}.task input{width:20px;height:20px;accent-color:var(--green);margin-top:2px}.task-title{font-weight:780;overflow-wrap:anywhere}.task-meta{font-size:.83rem;color:var(--muted);margin-top:5px;line-height:1.5}.task.done .task-title{text-decoration:line-through;color:var(--muted)}.task-actions{display:flex;gap:7px}.icon-btn{width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:9px;color:var(--muted);font-weight:800}.icon-btn:hover{color:var(--red);border-color:#e4b7b0}.list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 12px}.list-head h3{margin:0;font-size:1.05rem}.count{font-size:.82rem;color:var(--muted)}.status{min-height:1.5em;color:var(--green);font-size:.88rem;margin-top:10px}.status.error{color:var(--red)}.footer{padding:14px 0 35px;color:var(--muted);font-size:.83rem;line-height:1.6}.footer a{font-weight:700}.privacy{background:#f0f5ef;border-radius:12px;padding:13px 15px;color:#435b52;font-size:.84rem;line-height:1.55;margin-top:18px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:780px){.main-grid{grid-template-columns:1fr}.shell{width:min(100% - 24px,650px)}.hero{border-radius:21px}.topbar{padding:14px 0}.field-grid{grid-template-columns:1fr}.task{grid-template-columns:auto 1fr}.task-actions{grid-column:2}.action-row .btn{flex:1}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#top"><img src="icon.svg" alt=""><span>Kagaz Sathi</span></a>
+    <span class="pill">Japan Life Buddy · Fukuoka MVP</span>
+  </header>
+  <main id="top" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span> LESS PAPERWORK STRESS</span>
+      <h1 id="hero-title">Japanese paperwork, made easier.</h1>
+      <p>Read text from a Japanese notice, translate it, and turn important dates into a checklist. Start with one small step at a time.</p>
+      <div class="hero-note"><span aria-hidden="true">🔒</span> Photo text is read in your browser. You choose if and when to send text to Google Translate.</div>
+    </section>
+
+    <div class="main-grid">
+      <section class="card" aria-labelledby="read-title">
+        <h2 id="read-title">Understand a document</h2>
+        <p class="sub">Use a clear photo of printed Japanese text, or paste the text yourself.</p>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div class="step-content">
+            <label for="photo">Add a photo (optional)</label>
+            <div class="file-row">
+              <input class="file-input" id="photo" type="file" accept="image/*" capture="environment">
+              <label class="file-label" for="photo">📷 Choose photo</label>
+              <button class="btn secondary" id="ocrButton" type="button" disabled>Read Japanese text</button>
+            </div>
+            <p class="hint" id="fileName">OCR runs on this device. First use needs an internet connection to load the Japanese language model.</p>
+            <div class="status" id="ocrStatus" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div class="step-content">
+            <label for="documentText">Check or paste the Japanese text</label>
+            <textarea class="textarea" id="documentText" placeholder="日本語の文章をここに貼り付けてください…" lang="ja"></textarea>
+            <div class="action-row">
+              <label class="sr-only" for="targetLanguage">Translate to</label>
+              <select id="targetLanguage" aria-label="Translate to">
+                <option value="ne">Nepali</option>
+                <option value="en">English</option>
+              </select>
+              <button class="btn" id="translateButton" type="button">Open translation ↗</button>
+            </div>
+            <p class="external-note">Opens Google Translate in a new tab. Your text is sent to Google only when you choose this button. Check important dates and instructions with the issuing office.</p>
+          </div>
+        </div>
+        <div class="privacy"><strong>Privacy:</strong> Photos are processed in your browser and are not uploaded to this app. OCR may be inaccurate; verify the result against the original paper.</div>
+      </section>
+
+      <section class="card" aria-labelledby="task-title">
+        <h2 id="task-title">Make a reminder</h2>
+        <p class="sub">Add an action and due date from the document. Your tasks stay in this browser on this device.</p>
+        <form id="taskForm">
+          <div class="field">
+            <label for="taskName">What do you need to do?</label>
+            <input id="taskName" name="taskName" type="text" maxlength="120" placeholder="e.g. Submit address change form" required>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="dueDate">Due date</label>
+              <input id="dueDate" name="dueDate" type="date">
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category">
+                <option>City office</option><option>School</option><option>Bills</option><option>Residence</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="taskNotes">Notes (optional)</label>
+            <textarea class="textarea" id="taskNotes" name="taskNotes" maxlength="500" style="min-height:78px" placeholder="Bring your residence card, check the office address…"></textarea>
+          </div>
+          <button class="btn" type="submit">＋ Save task</button>
+        </form>
+        <div class="action-row"><button class="btn secondary" id="notificationButton" type="button">Enable browser reminders</button></div>
+        <p class="hint">Reminder notifications can appear only while this app is open. Tasks are saved in this browser; clearing browser data removes them.</p>
+        <div class="status" id="appStatus" role="status" aria-live="polite"></div>
+        <div class="list-head"><h3>Your checklist</h3><span class="count" id="taskCount">0 tasks</span></div>
+        <div class="task-list" id="taskList" aria-live="polite"></div>
+      </section>
+    </div>
+    <footer class="footer">For official Fukuoka information, visit <a href="https://www.city.fukuoka.lg.jp/english/" target="_blank" rel="noopener noreferrer">Fukuoka City’s English site ↗</a>. This independent helper is not affiliated with any government office.</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+  <script>
+    (() => {
+      const STORAGE_KEY = 'kagaz-sathi.tasks.v1';
+      const fileInput = document.getElementById('photo');
+      const ocrButton = document.getElementById('ocrButton');
+      const fileName = document.getElementById('fileName');
+      const ocrStatus = document.getElementById('ocrStatus');
+      const textArea = document.getElementById('documentText');
+      const form = document.getElementById('taskForm');
+      const taskList = document.getElementById('taskList');
+      const appStatus = document.getElementById('appStatus');
+      let tasks = [];
+      let storageAvailable = true;
+
+      function setStatus(element, message, isError = false) {
+        element.textContent = message;
+        element.classList.toggle('error', isError);
+      }
+
+      function loadTasks() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          tasks = saved ? JSON.parse(saved) : [];
+          if (!Array.isArray(tasks)) throw new Error('Saved task data is invalid.');
+        } catch (error) {
+          storageAvailable = false;
+          tasks = [];
+          setStatus(appStatus, 'Could not load saved tasks. Browser storage may be unavailable; tasks will not persist.', true);
+          console.error('Unable to load saved tasks:', error);
+        }
+      }
+
+      function saveTasks() {
+        if (!storageAvailable) return false;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+          return true;
+        } catch (error) {
+          storageAvailable = false;
+          setStatus(appStatus, 'Could not save tasks. Check available browser storage; changes may not persist.', true);
+          console.error('Unable to save tasks:', error);
+          return false;
+        }
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+      }
+
+      function renderTasks() {
+        taskList.replaceChildren();
+        document.getElementById('taskCount').textContent = `${tasks.length} ${tasks.length === 1 ? 'task' : 'tasks'}`;
+        if (!tasks.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty';
+          empty.textContent = 'No tasks yet. Add one above when a document needs your attention.';
+          taskList.append(empty);
+          return;
+        }
+        const sorted = [...tasks].sort((a, b) => Number(a.done) - Number(b.done) || (a.dueDate || '9999').localeCompare(b.dueDate || '9999'));
+        for (const task of sorted) {
+          const item = document.createElement('article');
+          item.className = `task${task.done ? ' done' : ''}`;
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox'; checkbox.checked = Boolean(task.done);
+          checkbox.setAttribute('aria-label', `Mark ${task.title} as ${task.done ? 'not done' : 'done'}`);
+          checkbox.addEventListener('change', () => {
+            task.done = checkbox.checked; saveTasks(); renderTasks();
+          });
+          const content = document.createElement('div');
+          const title = document.createElement('div'); title.className = 'task-title'; title.textContent = task.title;
+          const meta = document.createElement('div'); meta.className = 'task-meta';
+          const due = task.dueDate ? `Due ${new Date(`${task.dueDate}T12:00:00`).toLocaleDateString()}` : 'No due date';
+          meta.textContent = `${task.category} · ${due}${task.notes ? ` · ${task.notes}` : ''}`;
+          content.append(title, meta);
+          const actions = document.createElement('div'); actions.className = 'task-actions';
+          const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'icon-btn'; remove.textContent = '×';
+          remove.setAttribute('aria-label', `Delete ${task.title}`);
+          remove.addEventListener('click', () => {
+            tasks = tasks.filter(entry => entry.id !== task.id); saveTasks(); renderTasks();
+            setStatus(appStatus, 'Task deleted.');
+          });
+          actions.append(remove); item.append(checkbox, content, actions); taskList.append(item);
+        }
+      }
+
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files && fileInput.files[0];
+        ocrButton.disabled = !file;
+        fileName.textContent = file ? `${file.name} · ${(file.size / 1024 / 1024).toFixed(1)} MB` : 'OCR runs on this device. First use needs an internet connection to load the Japanese language model.';
+        setStatus(ocrStatus, '');
+      });
+
+      ocrButton.addEventListener('click', async () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        if (!window.Tesseract) {
+          setStatus(ocrStatus, 'OCR could not load. Check your internet connection, then reload and try again.', true);
+          return;
+        }
+        ocrButton.disabled = true;
+        setStatus(ocrStatus, 'Reading the photo… Keep this page open.');
+        try {
+          const result = await window.Tesseract.recognize(file, 'jpn', {
+            logger: info => {
+              if (info.status === 'recognizing text' && Number.isFinite(info.progress)) {
+                setStatus(ocrStatus, `Reading Japanese text… ${Math.round(info.progress * 100)}%`);
+              }
+            }
+          });
+          const recognized = result.data.text.trim();
+          if (!recognized) {
+            setStatus(ocrStatus, 'No text found. Try a sharper, well-lit photo with the page flat.', true);
+          } else {
+            textArea.value = recognized;
+            setStatus(ocrStatus, 'Text extracted. Check it against the original document before translating.');
+            textArea.focus();
+          }
+        } catch (error) {
+          setStatus(ocrStatus, 'Could not read this photo. Try a clearer image or paste the text instead.', true);
+          console.error('OCR failed:', error);
+        } finally {
+          ocrButton.disabled = false;
+        }
+      });
+
+      document.getElementById('translateButton').addEventListener('click', () => {
+        const text = textArea.value.trim();
+        if (!text) {
+          setStatus(ocrStatus, 'Add or extract Japanese text first.', true);
+          textArea.focus();
+          return;
+        }
+        const target = document.getElementById('targetLanguage').value;
+        const url = `https://translate.google.com/?sl=ja&tl=${encodeURIComponent(target)}&text=${encodeURIComponent(text)}&op=translate`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const title = String(data.get('taskName') || '').trim();
+        if (!title) return;
+        tasks.push({
+          id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+          title,
+          dueDate: String(data.get('dueDate') || ''),
+          category: String(data.get('category') || 'Other'),
+          notes: String(data.get('taskNotes') || '').trim(),
+          done: false,
+          notified: false
+        });
+        const saved = saveTasks();
+        renderTasks(); form.reset();
+        if (saved) setStatus(appStatus, 'Task saved on this device.');
+      });
+
+      document.getElementById('notificationButton').addEventListener('click', async () => {
+        if (!('Notification' in window)) {
+          setStatus(appStatus, 'This browser does not support notifications. Your checklist still works.', true);
+          return;
+        }
+        try {
+          const permission = await Notification.requestPermission();
+          if (permission === 'granted') {
+            setStatus(appStatus, 'Reminders enabled. Keep this page open to receive due-date notifications.');
+            checkDueTasks();
+          } else {
+            setStatus(appStatus, 'Notifications were not enabled. You can still use the checklist.', true);
+          }
+        } catch (error) {
+          setStatus(appStatus, 'Could not enable notifications in this browser.', true);
+          console.error('Notification permission failed:', error);
+        }
+      });
+
+      function checkDueTasks() {
+        if (!('Notification' in window) || Notification.permission !== 'granted') return;
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        let changed = false;
+        for (const task of tasks) {
+          if (task.done || !task.dueDate || task.notified) continue;
+          const due = new Date(`${task.dueDate}T00:00:00`);
+          if (due <= today) {
+            new Notification('Kagaz Sathi reminder', { body: `${task.title} is due today or overdue.` });
+            task.notified = true; changed = true;
+          }
+        }
+        if (changed) saveTasks();
+      }
+
+      loadTasks(); renderTasks(); checkDueTasks();
+      window.setInterval(checkDueTasks, 60 * 60 * 1000);
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(error => console.error('Offline support could not be enabled:', error)));
+      }
+    })();
+  </script>
+</body>
+</html>
